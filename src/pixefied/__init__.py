@@ -1,4 +1,4 @@
-from .client import PixefiedClient
+from .client import DEFAULT_BASE_URL, PixefiedClient
 from .formatter import format_prompt
 from .schemas import (
     AnalysisMeta,
@@ -16,6 +16,7 @@ from .schemas import (
 )
 
 __all__ = [
+    "DEFAULT_BASE_URL",
     "AnalysisMeta",
     "AnalysisResult",
     "BoundingBox",

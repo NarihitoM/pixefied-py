@@ -1,6 +1,6 @@
 import json
 
-from pixefied import PixefiedClient
+from pixefied import DEFAULT_BASE_URL, PixefiedClient
 
 MOCK_RESPONSE = {
     "meta": {
@@ -31,11 +31,11 @@ def test_analyze_and_prompt_formatting() -> None:
         headers: dict[str, str],
         body: bytes | None,
     ) -> tuple[int, bytes]:
-        assert url == "https://pixefied.vercel.app/api/analyze"
+        assert url == f"{DEFAULT_BASE_URL}/api/analyze"
         assert method == "POST"
         return 200, json.dumps(MOCK_RESPONSE).encode("utf-8")
 
-    client = PixefiedClient(base_url="https://pixefied.vercel.app", transport=fake_transport)
+    client = PixefiedClient(transport=fake_transport)
     result = client.analyze("data:image/png;base64,AAAA")
 
     assert result.meta.image_type == "illustration"

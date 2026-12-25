@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/logo.png" alt="pixefied" width="100%" />
+  <img src="https://raw.githubusercontent.com/NarihitoM/pixefied-py/main/assets/logo.png" alt="pixefied" width="100%" />
 </p>
 
 # pixefied
@@ -17,7 +17,7 @@ pip install pixefied
 ```python
 from pixefied import PixefiedClient
 
-client = PixefiedClient(base_url="https://your-app.vercel.app")
+client = PixefiedClient()
 result = client.analyze("./sample.png")
 
 print(result.description)

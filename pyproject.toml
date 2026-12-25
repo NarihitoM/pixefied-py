@@ -12,6 +12,11 @@ license = { text = "MIT" }
 keywords = ["machine-learning", "image-analysis", "computer-vision", "llm", "sdk"]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/NarihitoM/pixefied-py"
+Repository = "https://github.com/NarihitoM/pixefied-py"
+Issues = "https://github.com/NarihitoM/pixefied-py/issues"
+
 [dependency-groups]
 dev = [
   "pytest>=8.3.0",

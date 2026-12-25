@@ -27,6 +27,8 @@ from .schemas import (
 ImageInput = str | Path | bytes
 TransportFn = Callable[[str, str, dict[str, str], bytes | None], tuple[int, bytes]]
 
+DEFAULT_BASE_URL = "https://pixefied-server.vercel.app"
+
 
 def _default_transport(
     url: str,
@@ -165,7 +167,7 @@ def _parse_analysis_result(data: dict[str, object]) -> AnalysisResult:
 class PixefiedClient:
     def __init__(
         self,
-        base_url: str,
+        base_url: str = DEFAULT_BASE_URL,
         api_key: str | None = None,
         preset: ModelPreset = "general",
         tasks: list[AnalysisTask] | None = None,
