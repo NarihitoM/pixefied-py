@@ -24,6 +24,17 @@ print(result.description)
 print(result.to_prompt(fmt="markdown"))
 ```
 
+## Supported Inputs (No Local File Needed)
+
+Pass images directly from FastAPI/Flask uploads, URLs, base64, or disk:
+
+```python
+client.analyze(await file.read())
+client.analyze("https://example.com/photo.jpg")
+client.analyze("data:image/png;base64,...")
+client.analyze("./sample.png")
+```
+
 ## Train & Classify Custom Labels
 
 ```python

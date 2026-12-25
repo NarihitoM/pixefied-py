@@ -20,6 +20,9 @@ def format_prompt(
         f"{c.name} ({c.hex}, {round(c.ratio * 100)}%)" for c in result.meta.dominant_colors
     )
     labels = ", ".join(f"{l.name} ({round(l.confidence * 100)}%)" for l in result.labels)
+    objects = ", ".join(
+        f"{o.name} ({round(o.confidence * 100)}%, {o.region})" for o in result.objects
+    )
 
     if fmt == "compact":
         segments = [
@@ -28,6 +31,7 @@ def format_prompt(
                 f"{result.meta.brightness}/{result.meta.sharpness}]"
             ),
             f"LABELS[{labels}]" if labels else "",
+            f"OBJECTS[{objects}]" if objects else "",
             f"COLORS[{colors}]" if include_colors and colors else "",
             f"TEXT[{' '.join(clean_text.split())}]" if include_text and clean_text else "",
         ]
@@ -45,6 +49,8 @@ def format_prompt(
         ]
         if labels:
             lines.append(f"  <labels>{labels}</labels>")
+        if objects:
+            lines.append(f"  <objects>{objects}</objects>")
         if include_colors and colors:
             lines.append(f"  <colors>{colors}</colors>")
         if include_text and clean_text:
@@ -62,6 +68,8 @@ def format_prompt(
     ]
     if labels:
         lines.append(f"- Labels: {labels}")
+    if objects:
+        lines.append(f"- Objects: {objects}")
     if include_colors and colors:
         lines.append(f"- Dominant Colors: {colors}")
     if include_text and clean_text:

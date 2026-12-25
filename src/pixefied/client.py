@@ -179,7 +179,9 @@ class PixefiedClient:
         self._base_url = base_url.rstrip("/")
         self._api_key = api_key
         self._preset = preset
-        self._tasks: list[AnalysisTask] = tasks if tasks is not None else ["analytics", "classify"]
+        self._tasks: list[AnalysisTask] = (
+            tasks if tasks is not None else ["analytics", "classify", "detect"]
+        )
         self._top_k = top_k
         self._min_confidence = min_confidence
         self._custom_model = custom_model

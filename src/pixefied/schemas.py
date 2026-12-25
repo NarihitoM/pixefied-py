@@ -6,7 +6,7 @@ from typing import Literal
 ImageType = Literal["photo", "screenshot", "document", "illustration", "graphic"]
 BrightnessLevel = Literal["dark", "balanced", "light"]
 SharpnessLevel = Literal["blurry", "soft", "sharp"]
-AnalysisTask = Literal["analytics", "classify", "ocr"]
+AnalysisTask = Literal["analytics", "classify", "detect", "ocr"]
 ModelPreset = Literal["general", "anime", "custom"]
 PromptFormat = Literal["markdown", "xml", "compact", "json"]
 
